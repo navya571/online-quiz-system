@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Simple Online Quiz</h1>
+
+<div class="quiz-box">
+
+<p>1. What does HTML stand for?</p>
+<label>
+<input type="radio" name="q1" value="correct"> Hyper Text Markup Language
+</label><br>
+
+<label>
+<input type="radio" name="q1"> High Text Machine Language
+</label><br>
+
+<label>
+<input type="radio" name="q1"> Hyper Tool Mark Language
+</label>
+
+<br><br>
+
+<p>2. Which language is used for styling web pages?</p>
+
+<label>
+<input type="radio" name="q2"> HTML
+</label><br>
+
+<label>
+<input type="radio" name="q2" value="correct"> CSS
+</label><br>
+
+<label>
+<input type="radio" name="q2"> Python
+</label>
+
+<br><br>
+
+<p>3. Which tag is used to create a hyperlink?</p>
+
+<label>
+<input type="radio" name="q3"> &lt;p&gt;
+</label><br>
+
+<label>
+<input type="radio" name="q3" value="correct"> &lt;a&gt;
+</label><br>
+
+<label>
+<input type="radio" name="q3"> &lt;h1&gt;
+</label>
+
+<br><br>
+
+<p>4. Which language is used to create web pages?</p>
+
+<label>
+<input type="radio" name="q4" value="correct"> HTML
+</label><br>
+
+<label>
+<input type="radio" name="q4"> C++
+</label><br>
+
+<label>
+<input type="radio" name="q4"> Java
+</label>
+
+<br><br>
+
+<p>5. Which property is used to change text color in CSS?</p>
+
+<label>
+<input type="radio" name="q5"> font-color
+</label><br>
+
+<label>
+<input type="radio" name="q5" value="correct"> color
+</label><br>
+
+<label>
+<input type="radio" name="q5"> text-style
+</label>
+
+<br><br>
+
+<button onclick="checkQuiz()">Submit</button>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+
+function checkQuiz(){
+
+let score = 0;
+
+let q1 = document.querySelector('input[name="q1"]:checked');
+let q2 = document.querySelector('input[name="q2"]:checked');
+let q3 = document.querySelector('input[name="q3"]:checked');
+let q4 = document.querySelector('input[name="q4"]:checked');
+let q5 = document.querySelector('input[name="q5"]:checked');
+
+if(q1 && q1.value === "correct") score++;
+if(q2 && q2.value === "correct") score++;
+if(q3 && q3.value === "correct") score++;
+if(q4 && q4.value === "correct") score++;
+if(q5 && q5.value === "correct") score++;
+
+document.getElementById("result").innerHTML = "Your Score: " + score + " / 5";
+
+}
+
+</script>
+
+</body>
+</html>
